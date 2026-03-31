@@ -3,13 +3,15 @@ import { formatMoney, getLocalizedValue } from "@uztour/utils";
 
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export default async function TourDetailPage({
   params,
 }: {
-  params: Promise<{ locale: Locale; slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
+  const { locale: rawLocale, slug } = await params;
+  const locale = normalizeLocale(rawLocale);
   const [tour, content] = await Promise.all([
     apiGet<any>(`/public/tours/${slug}?locale=${locale}`, {
       next: { revalidate: 120 },

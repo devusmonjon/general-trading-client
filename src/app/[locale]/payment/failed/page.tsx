@@ -1,6 +1,7 @@
 import type { Locale } from "@uztour/config";
 
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -13,9 +14,10 @@ export const metadata = {
 export default async function PaymentFailedPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const content = await getPublicContent(locale);
 
   return (

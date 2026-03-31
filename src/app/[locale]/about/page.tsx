@@ -3,13 +3,15 @@ import { getLocalizedValue } from "@uztour/utils";
 
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export default async function AboutPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const [page, content] = await Promise.all([
     apiGet<any>("/public/pages/about", {
       next: { revalidate: 120 },

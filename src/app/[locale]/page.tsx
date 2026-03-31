@@ -5,6 +5,7 @@ import { HeroSlider } from "@/components/hero-slider";
 import { TourCard } from "@/components/tour-card";
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 type HomeResponse = {
   heroSlides: Array<any>;
@@ -15,9 +16,10 @@ type HomeResponse = {
 export default async function HomePage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const [home, content] = await Promise.all([
     apiGet<HomeResponse>(`/public/home?locale=${locale}`, {
       next: { revalidate: 120 },

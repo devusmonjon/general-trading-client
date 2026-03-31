@@ -4,15 +4,17 @@ import { formatMoney, getLocalizedValue } from "@uztour/utils";
 import { PaymentForm } from "@/components/payment-form";
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export default async function PaymentPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const query = await searchParams;
   const tourSlug =
     typeof query.tourSlug === "string" ? query.tourSlug : undefined;

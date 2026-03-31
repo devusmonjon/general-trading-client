@@ -3,6 +3,7 @@ import { getLocalizedValue } from "@uztour/utils";
 
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 const runtime = globalThis as typeof globalThis & {
   process?: { env?: Record<string, string | undefined> };
@@ -11,9 +12,10 @@ const runtime = globalThis as typeof globalThis & {
 export default async function ContactPage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const [settings, content] = await Promise.all([
     apiGet<any>("/public/contact-settings", {
       next: { revalidate: 120 },

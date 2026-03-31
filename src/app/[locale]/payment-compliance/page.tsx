@@ -2,13 +2,15 @@ import type { Locale } from "@uztour/config";
 import { LegalPage } from "@/components/legal-page";
 import { apiGet } from "@/lib/api";
 import { getPublicContent } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export default async function PaymentCompliancePage({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const [doc, content] = await Promise.all([
     apiGet<any>(`/public/legal/payment-compliance?locale=${locale}`, {
       next: { revalidate: 60 },

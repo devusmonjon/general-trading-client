@@ -3,15 +3,17 @@ import type { Locale } from "@uztour/config";
 import { TourCard } from "@/components/tour-card";
 import { apiGet } from "@/lib/api";
 import { getPublicContent, t } from "@/lib/content";
+import { normalizeLocale } from "@/lib/locale";
 
 export default async function ToursPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
   const query = await searchParams;
   const search = typeof query.search === "string" ? query.search : "";
   const destination =

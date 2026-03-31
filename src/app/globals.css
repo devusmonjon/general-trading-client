@@ -30,7 +30,72 @@ a {
   @apply mb-4 leading-8 text-slate-700;
 }
 
-.prose-rich h2,
+.prose-rich h1 {
+  @apply mb-5 mt-10 font-serif text-4xl text-ink;
+}
+
+.prose-rich h2 {
+  @apply mb-4 mt-8 font-serif text-3xl text-ink;
+}
+
 .prose-rich h3 {
   @apply mb-4 mt-8 font-serif text-2xl text-ink;
+}
+
+.prose-rich h4,
+.prose-rich h5,
+.prose-rich h6 {
+  @apply mb-3 mt-6 font-serif text-xl text-ink;
+}
+
+.prose-rich ul {
+  @apply mb-5 list-disc pl-6 text-slate-700;
+}
+
+.prose-rich ol {
+  @apply mb-5 list-decimal pl-6 text-slate-700;
+}
+
+.prose-rich li {
+  @apply mb-2 leading-8;
+}
+
+.prose-rich a {
+  @apply font-medium text-ink underline underline-offset-4;
+}
+
+.prose-rich strong,
+.prose-rich b {
+  @apply font-semibold text-ink;
+}
+
+.prose-rich em,
+.prose-rich i {
+  @apply italic;
+}
+
+.prose-rich u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-rich blockquote {
+  @apply my-6 border-l-4 border-amber pl-5 italic text-slate-600;
+}
+
+.prose-rich hr {
+  @apply my-8 border-slate-200;
+}
+
+.prose-rich table {
+  @apply my-6 w-full border-collapse overflow-hidden rounded-2xl;
+}
+
+.prose-rich th,
+.prose-rich td {
+  @apply border border-slate-200 px-4 py-3 text-left;
+}
+
+.prose-rich th {
+  @apply bg-slate-50 font-semibold text-ink;
 }

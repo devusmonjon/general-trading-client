@@ -1,0 +1,19 @@
+import type { Locale } from "@uztour/config";
+import { LegalPage } from "@/components/legal-page";
+import { apiGet } from "@/lib/api";
+import { getPublicContent } from "@/lib/content";
+
+export default async function PaymentCompliancePage({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  const [doc, content] = await Promise.all([
+    apiGet<any>(`/public/legal/payment-compliance?locale=${locale}`, {
+      next: { revalidate: 60 },
+    }),
+    getPublicContent(locale),
+  ]);
+  return <LegalPage locale={locale} doc={doc} content={content} />;
+}

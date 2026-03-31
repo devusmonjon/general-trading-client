@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-ivory text-ink antialiased;
+}
+
+a {
+  @apply transition-colors duration-200;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.section-space {
+  @apply py-16 sm:py-20 lg:py-24;
+}
+
+.eyebrow {
+  @apply text-xs uppercase tracking-[0.24em] text-amber;
+}
+
+.prose-rich p {
+  @apply mb-4 leading-8 text-slate-700;
+}
+
+.prose-rich h2,
+.prose-rich h3 {
+  @apply mb-4 mt-8 font-serif text-2xl text-ink;
+}
